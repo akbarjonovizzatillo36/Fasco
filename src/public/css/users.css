@@ -1,0 +1,66 @@
+.users-container {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: linear-gradient(-45deg, #110303bf, #c8a882aa, #011c1aba, #4a3728cc);
+  background-size: 400% 400%;
+  animation: gradientBG 12s ease infinite;
+}
+@keyframes gradientBG {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.users-container a { text-decoration: none; color: #e3c08d; }
+.users-container .nav-item a { color: #e3c08d; }
+.users-container .nav-item a:hover,
+.users-container .nav-item a.active { color: #ffffff; }
+
+.users-frame {
+  position: relative;
+  padding-bottom: 80px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.users-frame .board {
+  position: relative;
+  margin-top: 100px;
+  width: 1100px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.user-table {
+  position: relative;
+  width: 100%;
+  margin-top: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.header-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px;
+  font-weight: 400;
+  color: #ffffff;
+  display: block;
+}
+
+.spec-select {
+  padding: 4px 10px;
+  height: 30px;
+  background: #ffffff;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 13px;
+  color: #333;
+  cursor: pointer;
+}
+
+table td, table th { text-align: center; vertical-align: middle; }

@@ -1,0 +1,237 @@
+<%- include('includes/header') %>
+<link rel="stylesheet" type="text/css" href="/css/products.css" />
+
+<body>
+  <!-- NAVBAR -->
+  <nav class="admin-navbar">
+    <div class="navbar-logo">FAS<span>CO</span></div>
+    <ul class="navbar-links">
+      <li><a href="/admin/">Home</a></li>
+      <li><a href="/admin/product/all" class="active">Products</a></li>
+      <li><a href="/admin/user/all">Users</a></li>
+    </ul>
+    <div class="navbar-logout">
+      <a href="/admin/logout" onclick="return confirm('Logout?')">↪ Logout</a>
+    </div>
+  </nav>
+
+  <div class="products-page">
+
+    <!-- PAGE HEADER -->
+    <div class="page-header">
+      <div class="page-header-left">
+        <div class="page-eyebrow">Admin Panel</div>
+        <h1 class="page-title">Product <em>Management</em></h1>
+      </div>
+      <div class="page-header-right">
+        <span class="products-count">
+          <%= products ? products.length : 0 %> items
+        </span>
+      </div>
+    </div>
+
+    <!-- STATS ROW -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-label">Total Products</div>
+        <div class="stat-value"><%= products ? products.length : 0 %></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Active (Process)</div>
+        <div class="stat-value">
+          <%= products ? products.filter(p => p.productStatus === 'PROCESS').length : 0 %>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Paused</div>
+        <div class="stat-value">
+          <%= products ? products.filter(p => p.productStatus === 'PAUSE').length : 0 %>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Collections</div>
+        <div class="stat-value">5</div>
+      </div>
+    </div>
+
+    <!-- TABLE CARD -->
+    <div class="table-card">
+      <div class="table-card-header">
+        <span class="table-card-title">All Products</span>
+        <button class="btn-new" id="openCreateBtn">＋ New Product</button>
+      </div>
+
+      <table class="products-table">
+        <thead>
+          <tr>
+            <th>No</th>
+            <th>Image</th>
+            <th>Product Name</th>
+            <th>Collection</th>
+            <th>Size</th>
+            <th>Price</th>
+            <th>Sale Price</th>
+            <th>Left Count</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% if (products && products.length > 0) { %>
+            <% products.forEach(function(product, index) { %>
+            <tr>
+              <td><%= index + 1 %></td>
+              <td class="td-img">
+                <% if (product.productImages && product.productImages.length > 0) { %>
+                  <img class="product-thumb" src="/<%= product.productImages[0] %>" alt="<%= product.productName %>" />
+                <% } else { %>
+                  <div class="no-img">📦</div>
+                <% } %>
+              </td>
+              <td>
+                <div class="product-name-cell"><%= product.productName %></div>
+                <% if (product.productBrand) { %>
+                  <div class="product-brand-tag"><%= product.productBrand %></div>
+                <% } %>
+              </td>
+              <td>
+                <span class="collection-badge"><%= product.productCollection %></span>
+              </td>
+              <td><%= product.productSize %></td>
+              <td>
+                <div class="price-wrap">
+                  <span class="price-main">$<%= product.productPrice %></span>
+                </div>
+              </td>
+              <td>
+                <% if (product.productSalePrice && product.productSalePrice > 0) { %>
+                  <span class="price-sale">$<%= product.productSalePrice %></span>
+                <% } else { %>
+                  <span style="color:rgba(255,255,255,0.2)">—</span>
+                <% } %>
+              </td>
+              <td><%= product.productLeftCount %></td>
+              <td>
+                <select
+                  class="status-select <%= product.productStatus.toLowerCase() %>"
+                  onchange="updateProductStatus('<%= product._id %>', this)"
+                >
+                  <option value="PAUSE"    <%= product.productStatus === 'PAUSE'   ? 'selected' : '' %>>Pause</option>
+                  <option value="PROCESS"  <%= product.productStatus === 'PROCESS' ? 'selected' : '' %>>Process</option>
+                  <option value="DELETE"   <%= product.productStatus === 'DELETE'  ? 'selected' : '' %>>Delete</option>
+                </select>
+              </td>
+            </tr>
+            <% }); %>
+          <% } else { %>
+          <tr>
+            <td colspan="9">
+              <div class="empty-state">
+                <div class="empty-icon">👗</div>
+                <div class="empty-text">No products yet. Create your first product!</div>
+              </div>
+            </td>
+          </tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- CREATE PANEL -->
+    <div class="create-panel" id="createPanel">
+      <div class="create-panel-header">
+        <div class="create-panel-title">New Product Details</div>
+        <button class="btn-close-panel" id="closeCreateBtn">✕</button>
+      </div>
+
+      <form class="create-form" action="/admin/product/create" method="POST" enctype="multipart/form-data">
+        <input name="productStatus" value="PAUSE" hidden />
+
+        <!-- Row 1 -->
+        <div class="create-row">
+          <div class="create-group">
+            <label>Product Name *</label>
+            <input type="text" name="productName" placeholder="e.g. Denim Jacket" required />
+          </div>
+          <div class="create-group">
+            <label>Brand</label>
+            <input type="text" name="productBrand" placeholder="e.g. Calvin Klein" />
+          </div>
+        </div>
+
+        <!-- Row 2 -->
+        <div class="create-row cols-3">
+          <div class="create-group">
+            <label>Price *</label>
+            <input type="number" name="productPrice" placeholder="39.99" required />
+          </div>
+          <div class="create-group">
+            <label>Sale Price</label>
+            <input type="number" name="productSalePrice" placeholder="29.99" />
+          </div>
+          <div class="create-group">
+            <label>Left Count *</label>
+            <input type="number" name="productLeftCount" placeholder="50" required />
+          </div>
+        </div>
+
+        <!-- Row 3 -->
+        <div class="create-row">
+          <div class="create-group">
+            <label>Collection *</label>
+            <select name="productCollection" required>
+              <option value="WOMEN">Women</option>
+              <option value="MEN">Men</option>
+              <option value="KIDS">Kids</option>
+              <option value="ACCESSORIES">Accessories</option>
+              <option value="OTHER">Other</option>
+            </select>
+          </div>
+          <div class="create-group">
+            <label>Size</label>
+            <select name="productSize">
+              <option value="XS">XS</option>
+              <option value="S">S</option>
+              <option value="M" selected>M</option>
+              <option value="L">L</option>
+              <option value="XL">XL</option>
+              <option value="XXL">XXL</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Description -->
+        <div class="create-row cols-1">
+          <div class="create-group">
+            <label>Description</label>
+            <textarea name="productDesc" placeholder="Describe the product..."></textarea>
+          </div>
+        </div>
+
+        <!-- Images -->
+        <div class="create-group" style="margin-bottom:20px">
+          <label style="margin-bottom:12px">Product Images (up to 5)</label>
+          <div class="img-upload-grid">
+            <% for(let i = 1; i <= 5; i++) { %>
+            <div class="img-upload-box">
+              <img src="/img/upload.svg" id="prev-<%= i %>" style="width:40px;height:40px;object-fit:contain" />
+              <span class="img-label"><%= i === 1 ? 'Main *' : 'Photo ' + i %></span>
+              <input type="file" name="productImages" data-index="<%= i %>" accept="image/*" <%= i === 1 ? 'required' : '' %> />
+            </div>
+            <% } %>
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="create-actions">
+          <button type="button" class="btn-cancel" id="closeCreateBtn2">Cancel</button>
+          <button type="submit" class="btn-create">Create Product</button>
+        </div>
+      </form>
+    </div>
+
+  </div>
+
+  <script src="/js/products.js"></script>
+</body>
+
+<%- include('includes/footer') %>

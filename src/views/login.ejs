@@ -1,0 +1,85 @@
+<%- include('includes/header') %>
+<link rel="stylesheet" type="text/css" href="/css/login.css" />
+
+<body>
+  <div class="login-container">
+
+    <!-- LEFT PANEL -->
+    <div class="login-left">
+      <div class="left-brand">
+        <div class="left-brand-logo">FASCO</div>
+        <div class="left-brand-tagline">Admin Panel</div>
+      </div>
+
+      <div class="left-center">
+        <div class="left-quote">
+          Fashion is the<br><span>armor</span> to survive
+        </div>
+        <p class="left-desc">
+          Sign in to manage your FASCO store.
+          Products, orders and customers await.
+        </p>
+      </div>
+
+      <div class="left-circle-1"></div>
+      <div class="left-circle-2"></div>
+
+      <div class="left-bottom">
+        <div class="left-dot active"></div>
+        <div class="left-dot"></div>
+        <div class="left-dot"></div>
+      </div>
+    </div>
+
+    <!-- RIGHT PANEL -->
+    <div class="login-right">
+      <div class="login-top-nav">
+        No account? <a href="/admin/signup">Sign up →</a>
+      </div>
+
+      <div class="login-form-wrap">
+        <div class="login-heading">
+          <div class="login-eyebrow">Admin Access</div>
+          <h1>Welcome <em>back</em></h1>
+        </div>
+
+        <form class="login-form" action="/admin/login" method="POST">
+          <div class="form-group">
+            <label>Username</label>
+            <input
+              type="text"
+              name="memberNick"
+              placeholder="Admin username"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label>Password</label>
+            <input
+              type="password"
+              name="memberPassword"
+              placeholder="••••••••"
+              required
+            />
+          </div>
+
+          <div class="login-submit-wrap">
+            <button class="login-btn" type="submit">
+              <span>Sign In</span>
+            </button>
+          </div>
+        </form>
+
+        <div class="login-footer">
+          Don't have an account?
+          <a href="/admin/signup">Create one</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</body>
+
+<%- include('includes/footer') %>
+

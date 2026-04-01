@@ -1,0 +1,138 @@
+<%- include('includes/header') %>
+<link rel="stylesheet" type="text/css" href="/css/signup.css" />
+
+  <div class="signup-container">
+
+    <!-- LEFT PANEL -->
+    <div class="signup-left">
+      <div class="left-brand">
+        <div class="left-brand-logo">FASCO</div>
+        <div class="left-brand-tagline">Admin Panel</div>
+      </div>
+
+      <div class="left-center">
+        <div class="left-quote">
+          Style is a way<br>to say <span>who you are</span>
+        </div>
+        <p class="left-desc">
+          Welcome to FASCO Admin. Manage your fashion store,
+          products, and customers all in one place.
+        </p>
+      </div>
+
+      <div class="left-circle-1"></div>
+      <div class="left-circle-2"></div>
+
+      <div class="left-bottom">
+        <div class="left-dot"></div>
+        <div class="left-dot sm"></div>
+        <div class="left-dot sm"></div>
+      </div>
+    </div>
+
+    <!-- RIGHT PANEL -->
+    <div class="signup-right">
+      <div class="signup-top-nav">
+        Already registered? <a href="/admin/login">Login →</a>
+      </div>
+
+      <div class="signup-heading">
+        <div class="signup-eyebrow">Admin Registration</div>
+        <h1>Create your <em>account</em></h1>
+      </div>
+
+      <form class="signup-form" action="/admin/signup" method="POST" enctype="multipart/form-data">
+
+        <!-- Row 1: Nick + Phone -->
+        <div class="form-row">
+          <div class="form-group">
+            <label>Username *</label>
+            <input type="text" name="memberNick" placeholder="Admin username" required />
+          </div>
+          <div class="form-group">
+            <label>Phone *</label>
+            <input type="text" name="memberPhone" placeholder="+82 010 0000 0000" required />
+          </div>
+        </div>
+
+        <!-- Row 2: Password + Confirm -->
+        <div class="form-row">
+          <div class="form-group">
+            <label>Password *</label>
+            <input type="password" name="memberPassword" placeholder="••••••••" required />
+          </div>
+          <div class="form-group">
+            <label>Confirm Password *</label>
+            <input type="password" name="confirmPassword" placeholder="••••••••" required />
+          </div>
+        </div>
+
+        <!-- Image Upload -->
+        <div class="upload-section">
+          <span class="upload-label">Profile Image *</span>
+          <div class="upload-area">
+            <img
+              class="upload-preview"
+              id="previewImg"
+              src="/img/default.jpeg"
+              alt="preview"
+            />
+            <div class="upload-info">
+              <p>Upload a clear profile photo.<br>Accepted: .jpg, .jpeg, .png</p>
+              <div class="upload-btn-row">
+                <div class="upload-name-box" id="uploadName">Choose image...</div>
+                <label for="input-file" class="upload-trigger">Upload</label>
+                <input
+                  type="file"
+                  id="input-file"
+                  name="memberImage"
+                  class="hidden-file"
+                  accept=".jpg,.jpeg,.png"
+                  required
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <input name="memberType" value="ADMIN" hidden />
+
+        <!-- Submit -->
+        <div class="signup-submit-wrap">
+          <button class="signup-submit" type="submit">
+            <span>Create Account</span>
+          </button>
+        </div>
+
+      </form>
+    </div>
+
+  </div>
+
+  <script>
+    const inputFile = document.getElementById('input-file');
+    const previewImg = document.getElementById('previewImg');
+    const uploadName = document.getElementById('uploadName');
+
+    inputFile.addEventListener('change', function () {
+      const file = this.files[0];
+      if (file) {
+        uploadName.textContent = file.name;
+        const reader = new FileReader();
+        reader.onload = (e) => { previewImg.src = e.target.result; };
+        reader.readAsDataURL(file);
+      }
+    });
+
+    document.querySelector('.signup-submit').addEventListener('click', function (e) {
+      const pw = document.querySelector('[name="memberPassword"]').value;
+      const cp = document.querySelector('[name="confirmPassword"]').value;
+      if (pw !== cp) {
+        e.preventDefault();
+        alert('Passwords do not match!');
+      }
+    });
+  </script>
+
+<%- include('includes/footer') %>
+

@@ -1,0 +1,75 @@
+<%- include('includes/header') %>
+<link rel="stylesheet" type="text/css" href="/css/home.css" />
+
+<body>
+  <div class="home-container">
+    <!-- Navigation -->
+    <div class="navigation-menu">
+      <ul class="nav justify-content-center">
+        <li class="nav-item">
+          <a class="nav-link active" href="/admin">Home</a>
+        </li>
+        <% if (!member) { %>
+        <li class="nav-item">
+          <a class="nav-link" href="/admin/signup">Signup</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/admin/login">Login</a>
+        </li>
+        <% } else { %>
+        <li class="nav-item">
+          <a class="nav-link" href="/admin/product/all">Products</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/admin/user/all">Users</a>
+        </li>
+        <li class="nav-item" onclick="return confirm('Do you want to logout?')">
+          <a class="nav-link" href="/admin/logout">Logout</a>
+        </li>
+        <% } %>
+      </ul>
+    </div>
+
+    <!-- Hero Section -->
+    <div class="home-hero">
+      <div class="home-hero-content">
+        <p class="home-eyebrow">New Collection 2026</p>
+        <h1 class="home-title">ULTIMATE <span>SALE</span></h1>
+        <p class="home-subtitle">New Collection</p>
+        <% if (!member) { %>
+        <a href="/admin/signup" class="home-btn">Get Started</a>
+        <% } else { %>
+        <a href="/admin/product/all" class="home-btn">Manage Products</a>
+        <% } %>
+      </div>
+    </div>
+
+    <!-- Info Cards -->
+    <div class="home-cards">
+      <div class="home-card">
+        <div class="home-card-icon">🏅</div>
+        <h4>High Quality</h4>
+        <p>Crafted from top materials</p>
+      </div>
+      <div class="home-card">
+        <div class="home-card-icon">🛡️</div>
+        <h4>Warranty Protection</h4>
+        <p>Over 2 years</p>
+      </div>
+      <div class="home-card">
+        <div class="home-card-icon">📦</div>
+        <h4>Free Shipping</h4>
+        <p>Order over $150</p>
+      </div>
+      <div class="home-card">
+        <div class="home-card-icon">💬</div>
+        <h4>24/7 Support</h4>
+        <p>Dedicated support</p>
+      </div>
+    </div>
+  </div>
+
+  <script type="text/javascript" src="/js/home.js"></script>
+</body>
+
+<%- include('includes/footer') %>

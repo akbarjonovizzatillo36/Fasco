@@ -1,0 +1,367 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap');
+ 
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+ 
+/* ===== BOOTSTRAP OVERRIDE ===== */
+body {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+.login-container * { box-sizing: border-box; }
+ 
+:root {
+  /* Home page bilan bir xil ranglar */
+  --forest:      #1a2e20;        /* Home page asosiy qoʻngʻir-yashil */
+  --forest-dark: #0f1e14;        /* Eng toʻq yashil */
+  --forest-mid:  #243628;        /* Oʻrta yashil */
+  --gold:        #b8975a;        /* Home page gold */
+  --gold-light:  #d4b57a;
+  --gold-dim:    rgba(184,151,90,0.18);
+  --white:       #ffffff;
+  --cream:       #f0ebe3;        /* Home page yozuv rangi */
+  --cream-dim:   rgba(240,235,227,0.55);
+  --border:      rgba(184,151,90,0.22);
+  --gray:        rgba(240,235,227,0.45);
+}
+ 
+html, body {
+  height: 100%;
+  width: 100%;
+  font-family: 'DM Sans', sans-serif;
+  background: var(--forest-dark);
+}
+ 
+/* ===== LAYOUT ===== */
+.login-container {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  min-height: 100vh !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+ 
+/* ===== LEFT PANEL — Home page kabi toʻq yashil ===== */
+.login-left {
+  position: relative;
+  background: var(--forest-dark);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 52px;
+  overflow: hidden;
+}
+ 
+/* Home page kabi gradient nuqtalar */
+.login-left::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 25% 55%, rgba(184,151,90,0.14) 0%, transparent 55%),
+    radial-gradient(ellipse at 75% 15%, rgba(184,151,90,0.07) 0%, transparent 45%),
+    radial-gradient(ellipse at 50% 90%, rgba(26,46,32,0.8) 0%, transparent 60%);
+  pointer-events: none;
+}
+ 
+/* Home page kabi nozik grid texture */
+.login-left::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(184,151,90,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(184,151,90,0.04) 1px, transparent 1px);
+  background-size: 56px 56px;
+  pointer-events: none;
+}
+ 
+.left-brand { position: relative; z-index: 2; }
+ 
+.left-brand-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 8px;
+  color: var(--white);
+  text-transform: uppercase;
+}
+ 
+.left-brand-tagline {
+  font-size: 9px;
+  letter-spacing: 4px;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-top: 6px;
+}
+ 
+.left-center {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+ 
+.left-quote {
+  font-family: 'Playfair Display', serif;
+  font-size: 50px;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--white);
+  line-height: 1.18;
+  margin-bottom: 22px;
+  animation: fadeUp 0.85s ease 0.2s both;
+}
+ 
+.left-quote span { color: var(--gold); }
+ 
+.left-desc {
+  font-size: 13px;
+  color: var(--cream-dim);
+  line-height: 1.95;
+  max-width: 300px;
+  animation: fadeUp 0.85s ease 0.38s both;
+}
+ 
+/* Dekorativ doiralar — home page kabi */
+.left-circle-1 {
+  position: absolute;
+  width: 340px; height: 340px;
+  border: 1px solid rgba(184,151,90,0.10);
+  border-radius: 50%;
+  bottom: -110px; right: -110px;
+}
+ 
+.left-circle-2 {
+  position: absolute;
+  width: 210px; height: 210px;
+  border: 1px solid rgba(184,151,90,0.06);
+  border-radius: 50%;
+  bottom: -48px; right: -48px;
+}
+ 
+.left-bottom {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+ 
+.left-dot {
+  width: 8px; height: 3px;
+  background: rgba(255,255,255,0.18);
+  border-radius: 2px;
+}
+ 
+.left-dot.active {
+  width: 26px;
+  background: var(--gold);
+}
+ 
+/* ===== RIGHT PANEL — biroz toʻqroq, home page yashilida ===== */
+.login-right {
+  background: var(--forest-mid);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 80px;
+  position: relative;
+  overflow: hidden;
+}
+ 
+/* Right panel uchun nozik texture */
+.login-right::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 80% 20%, rgba(184,151,90,0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 20% 80%, rgba(184,151,90,0.04) 0%, transparent 40%);
+  pointer-events: none;
+}
+ 
+.login-right::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(184,151,90,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(184,151,90,0.025) 1px, transparent 1px);
+  background-size: 56px 56px;
+  pointer-events: none;
+}
+ 
+.login-top-nav {
+  position: absolute;
+  top: 32px; right: 44px;
+  font-size: 13px;
+  color: var(--gray);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  z-index: 2;
+}
+ 
+.login-top-nav a {
+  color: var(--gold);
+  font-weight: 500;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(184,151,90,0.5);
+  padding-bottom: 1px;
+  transition: color 0.2s, border-color 0.2s;
+}
+ 
+.login-top-nav a:hover {
+  color: var(--gold-light);
+  border-color: var(--gold-light);
+}
+ 
+.login-form-wrap {
+  width: 100%;
+  max-width: 380px;
+  position: relative;
+  z-index: 2;
+}
+ 
+.login-heading {
+  margin-bottom: 36px;
+  animation: fadeUp 0.7s ease 0.1s both;
+}
+ 
+.login-eyebrow {
+  font-size: 9px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+ 
+.login-heading h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 42px;
+  font-weight: 600;
+  color: var(--white);
+  line-height: 1.15;
+}
+ 
+.login-heading h1 em {
+  font-style: italic;
+  color: var(--gold);
+}
+ 
+/* ===== FORM ===== */
+.login-form { display: flex; flex-direction: column; gap: 16px; }
+ 
+.form-group {
+  display: flex;
+  flex-direction: column;
+  animation: fadeUp 0.6s ease both;
+}
+ 
+.form-group:nth-child(1) { animation-delay: 0.2s; }
+.form-group:nth-child(2) { animation-delay: 0.28s; }
+ 
+.form-group label {
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--cream-dim);
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+ 
+.form-group input {
+  height: 48px;
+  padding: 0 16px;
+  background: rgba(255,255,255,0.06);
+  border: 1.5px solid var(--border);
+  font-size: 14px;
+  font-family: 'DM Sans', sans-serif;
+  color: var(--white);
+  outline: none;
+  transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
+  border-radius: 0;
+}
+ 
+.form-group input::placeholder {
+  color: rgba(240,235,227,0.25);
+  font-size: 13px;
+}
+ 
+.form-group input:focus {
+  border-color: var(--gold);
+  background: rgba(184,151,90,0.07);
+  box-shadow: 0 0 0 3px rgba(184,151,90,0.12);
+}
+ 
+/* ===== SUBMIT ===== */
+.login-submit-wrap { animation: fadeUp 0.6s ease 0.36s both; }
+ 
+.login-btn {
+  width: 100%;
+  height: 50px;
+  background: var(--gold);
+  color: var(--forest-dark);
+  border: none;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 3.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+ 
+.login-btn::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: var(--gold-light);
+  transition: left 0.35s ease;
+  z-index: 0;
+}
+ 
+.login-btn:hover::before { left: 0; }
+.login-btn span { position: relative; z-index: 1; }
+ 
+.login-footer {
+  margin-top: 24px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--gray);
+  animation: fadeUp 0.6s ease 0.44s both;
+}
+ 
+.login-footer a {
+  color: var(--gold);
+  text-decoration: none;
+  font-weight: 500;
+  border-bottom: 1px solid rgba(184,151,90,0.45);
+  transition: color 0.2s;
+}
+ 
+.login-footer a:hover { color: var(--gold-light); }
+ 
+/* ===== ANIMATIONS ===== */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+ 
+@media (max-width: 900px) {
+  .login-container { grid-template-columns: 1fr; }
+  .login-left { display: none; }
+  .login-right {
+    padding: 48px 28px;
+    background: var(--forest-dark);
+  }
+}
+ 

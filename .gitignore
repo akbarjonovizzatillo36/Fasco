@@ -1,0 +1,8 @@
+node_modules
+dist
+.env
+uploads/members/*
+uploads/products/*
+!uploads/members/.gitkeep
+!uploads/products/.gitkeep
+.DS_Store
